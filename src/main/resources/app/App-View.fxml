@@ -1,16 +1,648 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!--
+  Copyright (c) 2015, 2019, Gluon and/or its affiliates.
+  All rights reserved. Use is subject to license terms.
+
+  This file is available and licensed under the following license:
+
+  Redistribution and use in source and binary forms, with or without
+  modification, are permitted provided that the following conditions
+  are met:
+
+  - Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+  - Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the distribution.
+  - Neither the name of Oracle Corporation nor the names of its
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-->
+
+<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
-
 <?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="app.HelloController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.text.Font?>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+<VBox xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="app.Controller">
+  <children>
+    <MenuBar VBox.vgrow="NEVER">
+      <menus>
+        <Menu mnemonicParsing="false" text="File">
+          <items>
+            <MenuItem mnemonicParsing="false" text="New" />
+            <MenuItem mnemonicParsing="false" text="Open…" />
+            <Menu mnemonicParsing="false" text="Open Recent" />
+            <SeparatorMenuItem mnemonicParsing="false" />
+            <MenuItem mnemonicParsing="false" text="Close" />
+            <MenuItem mnemonicParsing="false" text="Save" />
+            <MenuItem mnemonicParsing="false" text="Save As…" />
+            <MenuItem mnemonicParsing="false" text="Revert" />
+            <SeparatorMenuItem mnemonicParsing="false" />
+            <MenuItem mnemonicParsing="false" text="Preferences…" />
+            <SeparatorMenuItem mnemonicParsing="false" />
+            <MenuItem mnemonicParsing="false" text="Quit" />
+          </items>
+        </Menu>
+        <Menu mnemonicParsing="false" text="Edit">
+          <items>
+            <MenuItem mnemonicParsing="false" text="Undo" />
+            <MenuItem mnemonicParsing="false" text="Redo" />
+            <SeparatorMenuItem mnemonicParsing="false" />
+            <MenuItem mnemonicParsing="false" text="Cut" />
+            <MenuItem mnemonicParsing="false" text="Copy" />
+            <MenuItem mnemonicParsing="false" text="Paste" />
+            <MenuItem mnemonicParsing="false" text="Delete" />
+            <SeparatorMenuItem mnemonicParsing="false" />
+            <MenuItem mnemonicParsing="false" text="Select All" />
+            <MenuItem mnemonicParsing="false" text="Unselect All" />
+          </items>
+        </Menu>
+        <Menu mnemonicParsing="false" text="Help">
+          <items>
+            <MenuItem mnemonicParsing="false" text="About MyHelloApp" />
+          </items>
+        </Menu>
+      </menus>
+    </MenuBar>
+      <HBox prefHeight="575.0" prefWidth="900.0" VBox.vgrow="ALWAYS">
+         <children>
+        <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="575.0" prefWidth="100.0" HBox.hgrow="ALWAYS">
+          <children>
+            <Label alignment="CENTER" layoutX="10.0" layoutY="15.0" minWidth="60.0" prefHeight="49.0" prefWidth="81.0" style="&#10;" text="Function" textAlignment="CENTER" wrapText="true" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="15.0">
+              <font>
+                <Font size="18.0" />
+              </font>
+              <textFill>
+                <Color red="0.624" green="0.624" blue="0.624" />
+              </textFill>
+            </Label>
+                  <Button layoutY="65.0" mnemonicParsing="false" onAction="#showView" prefHeight="65.0" prefWidth="100.0" styleClass="view1" text="HyperChem预处理" textAlignment="CENTER" wrapText="true" AnchorPane.topAnchor="65.0">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Button>
+                  <Button layoutY="165.0" mnemonicParsing="false" onAction="#showView" prefHeight="65.0" prefWidth="100.0" styleClass="view2" text="生成HyperChem批处理脚本" textAlignment="CENTER" wrapText="true" AnchorPane.topAnchor="167.0">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Button>
+                  <Button layoutY="265.0" mnemonicParsing="false" onAction="#showView" prefHeight="65.0" prefWidth="100.0" styleClass="view3" text="批量MOPAC" textAlignment="CENTER" wrapText="true" AnchorPane.topAnchor="265.0">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Button>
+                  <Button layoutY="365.0" mnemonicParsing="false" onAction="#showView" prefHeight="65.0" prefWidth="100.0" styleClass="view4" text="CODESSA预处理" textAlignment="CENTER" wrapText="true" AnchorPane.topAnchor="365.0">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Button>
+          </children>
+               <HBox.margin>
+                  <Insets left="5.0" right="5.0" />
+               </HBox.margin>
+        </AnchorPane>
+            <Separator orientation="VERTICAL" prefHeight="200.0" />
+          <AnchorPane fx:id="View" minHeight="-Infinity" minWidth="-Infinity" prefHeight="575.0" prefWidth="800.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label fx:id="View_Label" alignment="CENTER" layoutX="315.0" layoutY="30.0" minWidth="60.0" style="&#10;" text="View" textAlignment="CENTER" wrapText="false" AnchorPane.topAnchor="15.0">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                     <textFill>
+                        <Color red="0.624" green="0.624" blue="0.624" />
+                     </textFill>
+                  </Label>
+                  <VBox fillWidth="false" layoutX="55.0" layoutY="105.0" styleClass="view1" visible="false">
+                     <children>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="待处理文件夹位置:">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField onDragDropped="#View_url" onDragOver="#View_put" prefHeight="39.0" prefWidth="403.0" promptText="需要处理的文件夹路径">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="button1" />
+                                 </styleClass>
+                              </TextField>
+                              <Button mnemonicParsing="false" onAction="#DirectoryChoose" prefHeight="40.0" prefWidth="75.0" styleClass="button1" text="浏览" />
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="20.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="文件保存位置:">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField onDragDropped="#View_url" onDragOver="#View_put" prefHeight="39.0" prefWidth="403.0" promptText="需要保存的路径">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="button2" />
+                                 </styleClass>
+                              </TextField>
+                              <Button mnemonicParsing="false" onAction="#DirectoryChoose" prefHeight="40.0" prefWidth="75.0" styleClass="button2" text="浏览" />
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="20.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="脚本保存位置:">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField onDragDropped="#View_url" onDragOver="#View_put" prefHeight="39.0" prefWidth="403.0" promptText="需要保存的路径">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="button3" />
+                                 </styleClass>
+                              </TextField>
+                              <Button mnemonicParsing="false" onAction="#DirectoryChoose" prefHeight="40.0" prefWidth="75.0" styleClass="button3" text="浏览" />
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="20.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#View_reset" prefHeight="45.0" prefWidth="75.0" text="重置">
+                                 <HBox.margin>
+                                    <Insets left="400.0" />
+                                 </HBox.margin>
+                              </Button>
+                              <Button mnemonicParsing="false" onAction="#Load" prefHeight="45.0" prefWidth="75.0" styleClass="view1" text="确定">
+                                 <HBox.margin>
+                                    <Insets left="50.0" />
+                                 </HBox.margin>
+                              </Button>
+                           </children>
+                           <VBox.margin>
+                              <Insets top="50.0" />
+                           </VBox.margin>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox fillWidth="false" layoutX="55.0" layoutY="105.0" styleClass="view2" visible="false">
+                     <children>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="待处理文件夹位置:" textAlignment="CENTER">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField onDragDropped="#View_url" onDragOver="#View_put" prefHeight="39.0" prefWidth="403.0" promptText="需要处理的文件夹路径">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="button1" />
+                                 </styleClass>
+                              </TextField>
+                              <Button mnemonicParsing="false" onAction="#DirectoryChoose" prefHeight="40.0" prefWidth="75.0" styleClass="button1" text="浏览" />
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="20.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="文件保存位置:" textAlignment="CENTER" wrapText="true">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField onDragDropped="#View_url" onDragOver="#View_put" prefHeight="39.0" prefWidth="403.0" promptText="需要保存的路径">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="button2" />
+                                 </styleClass>
+                              </TextField>
+                              <Button mnemonicParsing="false" onAction="#DirectoryChoose" prefHeight="40.0" prefWidth="75.0" styleClass="button2" text="浏览" />
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="20.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox layoutX="10.0" layoutY="70.0">
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="预处理文件位置:" textAlignment="CENTER" wrapText="true">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField onDragDropped="#View_url" onDragOver="#View_put" prefHeight="39.0" prefWidth="403.0" promptText="预处理文件的路径">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="button3" />
+                                 </styleClass>
+                              </TextField>
+                              <Button mnemonicParsing="false" onAction="#DirectoryChoose" prefHeight="40.0" prefWidth="75.0" styleClass="button3" text="浏览" />
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="20.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="脚本保存位置:" textAlignment="CENTER" wrapText="true">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField onDragDropped="#View_url" onDragOver="#View_put" prefHeight="39.0" prefWidth="403.0" promptText="需要保存的路径">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="button4" />
+                                 </styleClass>
+                              </TextField>
+                              <Button mnemonicParsing="false" onAction="#DirectoryChoose" prefHeight="40.0" prefWidth="75.0" styleClass="button4" text="浏览" />
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="20.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <Separator prefWidth="604.0" />
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="是否生成多份脚本:" textAlignment="CENTER" wrapText="true">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <CheckBox fx:id="CheckBoxLotProduce" mnemonicParsing="false">
+                                 <HBox.margin>
+                                    <Insets top="9.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </CheckBox>
+                              <Separator orientation="VERTICAL" prefHeight="40.0">
+                                 <HBox.margin>
+                                    <Insets left="12.0" />
+                                 </HBox.margin>
+                              </Separator>
+                              <HBox fx:id="ChoiceNumber" prefHeight="40.0" prefWidth="200.0">
+                                 <children>
+                                    <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="生成个数:" textAlignment="CENTER" wrapText="true">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <TextField fx:id="TextFieldNumber" prefHeight="26.0" prefWidth="105.0" styleClass="text-field-number-int">
+                                       <HBox.margin>
+                                          <Insets top="7.0" />
+                                       </HBox.margin>
+                                    </TextField>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </HBox>
+                        <Separator prefWidth="604.0" />
+                        <HBox layoutX="10.0" layoutY="190.0">
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="150.0" text="Molecular Mechanics参数选择" textAlignment="CENTER" wrapText="true">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                              <Separator orientation="VERTICAL" prefHeight="40.0" />
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="Convergence:" textAlignment="CENTER" wrapText="true">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField prefHeight="26.0" prefWidth="105.0">
+                                 <HBox.margin>
+                                    <Insets top="7.0" />
+                                 </HBox.margin>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="text-field-number-double" />
+                                 </styleClass>
+                              </TextField>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="Max Cycles:" textAlignment="CENTER" wrapText="true">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField prefHeight="26.0" prefWidth="105.0">
+                                 <HBox.margin>
+                                    <Insets top="7.0" />
+                                 </HBox.margin>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="text-field-number-int" />
+                                 </styleClass>
+                              </TextField>
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="10.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="150.0" text="SemiEmpirical参数选择" textAlignment="CENTER" wrapText="true">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                              <Separator orientation="VERTICAL" prefHeight="40.0" />
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="Convergence:" textAlignment="CENTER" wrapText="true">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField prefHeight="26.0" prefWidth="105.0">
+                                 <HBox.margin>
+                                    <Insets top="7.0" />
+                                 </HBox.margin>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="text-field-number-double" />
+                                 </styleClass>
+                              </TextField>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="Max Cycles:" textAlignment="CENTER" wrapText="true">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField prefHeight="26.0" prefWidth="105.0">
+                                 <HBox.margin>
+                                    <Insets top="7.0" />
+                                 </HBox.margin>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="text-field-number-int" />
+                                 </styleClass>
+                              </TextField>
+                           </children>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#View_reset" prefHeight="45.0" prefWidth="75.0" text="重置">
+                                 <HBox.margin>
+                                    <Insets left="400.0" />
+                                 </HBox.margin>
+                              </Button>
+                              <Button mnemonicParsing="false" onAction="#Load" prefHeight="45.0" prefWidth="75.0" styleClass="view2" text="确定">
+                                 <HBox.margin>
+                                    <Insets left="50.0" />
+                                 </HBox.margin>
+                              </Button>
+                           </children>
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox fillWidth="false" layoutX="55.0" layoutY="105.0" styleClass="view3" visible="false">
+                     <children>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="MOPAC位置:" textAlignment="CENTER" wrapText="true">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField onDragDropped="#View_url" onDragOver="#View_put" prefHeight="39.0" prefWidth="403.0" promptText="需要获取MOPAC的路径">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="button1" />
+                                 </styleClass>
+                              </TextField>
+                              <Button mnemonicParsing="false" onAction="#FileChoose_exe" prefHeight="40.0" prefWidth="75.0" styleClass="button1" text="浏览" />
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="20.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="待处理文件夹位置:" textAlignment="CENTER">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField onDragDropped="#View_url" onDragOver="#View_put" prefHeight="39.0" prefWidth="403.0" promptText="需要处理的文件夹路径">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="button2" />
+                                 </styleClass>
+                              </TextField>
+                              <Button mnemonicParsing="false" onAction="#DirectoryChoose" prefHeight="40.0" prefWidth="75.0" styleClass="button2" text="浏览" />
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="20.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#View_reset" prefHeight="45.0" prefWidth="75.0" text="重置">
+                                 <HBox.margin>
+                                    <Insets left="400.0" />
+                                 </HBox.margin>
+                              </Button>
+                              <Button mnemonicParsing="false" onAction="#Load" prefHeight="45.0" prefWidth="75.0" styleClass="view3" text="确定">
+                                 <HBox.margin>
+                                    <Insets left="50.0" />
+                                 </HBox.margin>
+                              </Button>
+                           </children>
+                           <VBox.margin>
+                              <Insets top="50.0" />
+                           </VBox.margin>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox fillWidth="false" layoutX="55.0" layoutY="105.0" styleClass="view4" visible="false">
+                     <children>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="虚拟机内文件位置:" textAlignment="CENTER" wrapText="true">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField prefHeight="39.0" prefWidth="403.0" promptText="在虚拟机中导入数据文件的位置" styleClass="text-field-content">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                              </TextField>
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="20.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="载入数据文件位置:" textAlignment="CENTER">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField onDragDropped="#View_url" onDragOver="#View_put" prefHeight="39.0" prefWidth="403.0" promptText="需要载入的文件夹路径">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="button1" />
+                                 </styleClass>
+                              </TextField>
+                              <Button mnemonicParsing="false" onAction="#DirectoryChoose" prefHeight="40.0" prefWidth="75.0" styleClass="button1" text="浏览" />
+                           </children>
+                           <VBox.margin>
+                              <Insets bottom="20.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="116.0" text="生成导入文件位置:" textAlignment="CENTER" wrapText="true">
+                                 <HBox.margin>
+                                    <Insets right="5.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                              <TextField onDragDropped="#View_url" onDragOver="#View_put" prefHeight="39.0" prefWidth="403.0" promptText="需要获取导入文件的路径">
+                                 <font>
+                                    <Font size="13.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="text-field-content" />
+                                    <String fx:value="button2" />
+                                 </styleClass>
+                              </TextField>
+                              <Button mnemonicParsing="false" onAction="#FileChoose_txt" prefHeight="40.0" prefWidth="75.0" styleClass="button2" text="浏览" />
+                           </children>
+                        </HBox>
+                        <HBox>
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#View_reset" prefHeight="45.0" prefWidth="75.0" text="重置">
+                                 <HBox.margin>
+                                    <Insets left="400.0" />
+                                 </HBox.margin>
+                              </Button>
+                              <Button mnemonicParsing="false" onAction="#Load" prefHeight="45.0" prefWidth="75.0" styleClass="view4" text="确定">
+                                 <HBox.margin>
+                                    <Insets left="50.0" />
+                                 </HBox.margin>
+                              </Button>
+                           </children>
+                           <VBox.margin>
+                              <Insets top="50.0" />
+                           </VBox.margin>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </AnchorPane>
+         </children>
+      </HBox>
+  </children>
 </VBox>
