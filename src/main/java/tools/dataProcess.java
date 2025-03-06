@@ -81,7 +81,4 @@ public class dataProcess {
             throw new RuntimeException(e);
         }
     }
-    public static void main(String[] args) throws IOException {
-        toCSV("E:\\RES.TXT","E:\\data.csv");
-    }
 }

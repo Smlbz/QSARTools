@@ -32,6 +32,8 @@ import java.util.List;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
+import static tools.dataProcess.toCSV;
+
 
 public class Controller {
     @FXML
@@ -188,6 +190,7 @@ public class Controller {
             }
         }
     }
+
     private boolean nonDirectory(String... urls){
         for(String url : urls){
             if(!Files.isDirectory(Paths.get(url))){
@@ -262,6 +265,13 @@ public class Controller {
                         }
                         batchLoad.changePath(View_data.get(0));
                         batchLoad.batchProcess(View_data.get(1),View_data.get(2));
+                        break;
+                    case "view5":
+                        if(nonFile(View_data.get(0))||nonDirectory(View_data.get(1))){
+                            cancel();
+                            break;
+                        }
+                        toCSV(View_data.get(0),View_data.get(1)+"\\data.csv");
                         break;
                     default:
                 }
